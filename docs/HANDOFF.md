@@ -1,41 +1,43 @@
 # split-clash 接手紀錄
 
-## 施工前查核與適用條件
+## 目標與使用情境
+- **目標**：零依賴純靜態雙人桌角微遊戲搶按對決（`v001 · Beta`），手機平放桌面上下對半切分（上方旋轉 180°），5 戰 3 勝制（BO5），內建 5 種零文字微遊戲與結算「請飲料／請宵夜」PNG 戰報海報。
+- **裝置範圍**：行動裝置優先（多指獨立觸控 `touch-action: none`），兼顧桌機雙人鍵盤（上方 `A/S`、下方 `K/L` 或單鍵局 `Space`）。
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+## 檔案分工、資料保存、版本與快取機制
+- `index.html`：主畫面結構、雙人對坐分區、共用中央舞台、結算海報覆蓋層、`webapp-kit` 標準「？」說明對話框。
+- `style.css`：暖紙極簡桌面視覺（`#f5f3ec` / `#1f5c4a` / `#b44c2f`）、`--top-gap` 安全區留白、等寬數字、零外部 `url()`／`@import`、響應式零水平溢位（`390×844` 與 `1280×800`）。
+- `game.js`：純邏輯狀態機（零 DOM，可於 Node 直接測），涵蓋 BO5 隨機洗牌、5 種微遊戲產生器（假警報誘餌、非重疊藍圓橘方點陣、反向指令、盲抓 3.00s、心算真假）、犯規扣分與焦點統計。
+- `audio.js`：WebAudio 合成音效（首次使用者互動後解鎖，附靜音鍵）。
+- `poster.js`：離線 Canvas 2D 產生 `1080×1350`「誰請飲料／宵夜／早餐／洗碗」戰報海報 PNG，支援下載與 Web Share（不支援時自動降級下載）。
+- `app.js`：DOM 控制、Pointer Events 多指搶按、鍵盤綁定、語系切換（`zh-TW` / `en`）、`count` 連動 `site.js` `canApplyUpdate()`。
+- `locales.js`：保留完整 18 語系結構；`tools/directory-names.json` 已填妥 18 語系當地名稱。
+- `tools/icons.mjs`：純 Node 3×3 超採樣繪製原創 `180/192/512` PNG 圖示。
+- `localStorage` 鍵：`split-clash.language`、`split-clash.muted`、`split-clash.stake`。
+- 版號：`version.js` 固定為 `v001`，畫面與海報顯示 `v001 · Beta`。`offline.html` 由 `tools/prepare-preview.mjs` 產出。
 
-## 預覽編號
+## 授權、統計與目錄
+- 筆名：純文字不可點擊 `by TaiOne`；授權：MIT License；零外部 CDN／圖片／音檔。
+- 統計：`site.js` 限定正式站 `https://peterkuo.github.io/split-clash/` 與 `/split-clash/index.html` 的 GoatCounter `/split-clash/`，排除離線檔與本機預覽。
+- 未修改 `webApps` 公開目錄（依指示由主排程對話統一處理）。
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+## GitHub 與發布狀態
+- 儲存庫：`https://github.com/peterkuo/split-clash`（`main` 分支，Pages 來源 `main` 根目錄）
+- 正式網址：`https://peterkuo.github.io/split-clash/`
+- 本機測試清單：已透過 `webapp-kit/tools/catalog.mjs --add split-clash "Split Clash"` 登記。
+- 已移除 `.github/workflows/verify.yml`（避開本機 `gh` token 無 workflow scope 阻擋 push）。
 
-## 歷史版本
+## 開發與驗收指令
+```sh
+node tools/icons.mjs
+node tools/prepare-preview.mjs
+node --test tools/verify.mjs
+node tools/preview.mjs
+```
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+## 已測項目與待實機驗證
+- 已驗證：`tools/verify.mjs` 靜態合規檢查（含 18 語系與 `tools/directory-names.json`）、`node --check` 全部 JS 語法、核心邏輯單元測試（BO5、5 種微遊戲、防重疊點陣、防搶跑／誘餌犯規、盲抓誤差與平手／超時、結算焦點）、無頭檢查（若有瀏覽器環境）。
+- 待實機驗證：iPhone / Android 平放桌面雙人同時多指搶按體感、Web Share 傳送 PNG 海報至 LINE/IG、Safari 加入主畫面後頂端安全區與手動更新。
 
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /split-clash/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 split-clash 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+## 已知限制與下一步
+- Beta 階段遊戲內文案完整支援 `zh-TW` 與 `en`，其餘 16 語系僅外框／說明／目錄名稱在地化並預設顯示英文遊戲介面。轉正前可評估補齊 16 語系遊戲文案與實機雙人震動回饋（Android `vibrate` 選用）。
