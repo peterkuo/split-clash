@@ -59,7 +59,7 @@ body {
   width: min(100%, 48rem);
   min-width: 0;
   height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom, 0px)));
-  min-height: 560px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -641,6 +641,13 @@ button:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.mode-pill-label {
+  font-size: 0.76rem;
+  line-height: 1;
 }
 
 .mode-pill.is-active {
@@ -654,15 +661,16 @@ button:active {
   padding: 0 26px;
   border-radius: 999px;
   border: 0;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: #ffffff;
   font-size: 0.96rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-shadow: 0 4px 14px rgba(52, 87, 71, 0.28);
 }
 
 .shared-stage {
@@ -689,10 +697,11 @@ button:active {
 }
 
 .abort-btn {
-  min-width: 32px;
-  min-height: 32px;
-  width: 32px;
-  height: 32px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  margin: -6px -4px -6px 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -701,6 +710,12 @@ button:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.abort-btn.is-confirm {
+  background: var(--red);
+  color: #ffffff;
 }
 
 /* Fakeout Lamp */
@@ -826,6 +841,30 @@ button:active {
   color: var(--surface);
 }
 
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.name-input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.name-input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 .poster-wrap {
   width: 100%;
   border-radius: 14px;
@@ -868,11 +907,12 @@ button:active {
   color: #ffffff;
 }
 
-/* Toast */
+/* Toast (Top Layer popover) */
 .toast {
   position: fixed;
-  left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  inset: auto auto max(22px, env(safe-area-inset-bottom, 0px)) 50%;
+  margin: 0;
+  border: 0;
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--surface);
@@ -884,6 +924,7 @@ button:active {
   pointer-events: none;
   max-width: 90vw;
   text-align: center;
+  overflow: visible;
 }
 
 /* Standard webapp-kit Help dialog */

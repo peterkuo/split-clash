@@ -12,31 +12,81 @@
     ctx.closePath();
   }
 
-  function drawCupIcon(ctx, cx, cy, s, color) {
+  function drawStakeIcon(ctx, stakeKey, cx, cy, s, color) {
     ctx.save();
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = s * 0.09;
+    ctx.lineWidth = s * 0.085;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    // Cup body
-    ctx.beginPath();
-    ctx.moveTo(cx - s * 0.28, cy - s * 0.16);
-    ctx.lineTo(cx - s * 0.2, cy + s * 0.36);
-    ctx.lineTo(cx + s * 0.2, cy + s * 0.36);
-    ctx.lineTo(cx + s * 0.28, cy - s * 0.16);
-    ctx.closePath();
-    ctx.stroke();
-    // Lid
-    ctx.beginPath();
-    ctx.moveTo(cx - s * 0.34, cy - s * 0.16);
-    ctx.lineTo(cx + s * 0.34, cy - s * 0.16);
-    ctx.stroke();
-    // Straw
-    ctx.beginPath();
-    ctx.moveTo(cx + s * 0.05, cy - s * 0.16);
-    ctx.lineTo(cx + s * 0.16, cy - s * 0.42);
-    ctx.stroke();
+
+    if (stakeKey === 'snack') {
+      // Noodle bowl + chopsticks + steam
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.04, s * 0.34, 0, Math.PI);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.16, cy + s * 0.42);
+      ctx.lineTo(cx + s * 0.16, cy + s * 0.42);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.04, cy - s * 0.02);
+      ctx.lineTo(cx + s * 0.34, cy - s * 0.36);
+      ctx.moveTo(cx + s * 0.1, cy - s * 0.02);
+      ctx.lineTo(cx + s * 0.4, cy - s * 0.24);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.2, cy - s * 0.14);
+      ctx.quadraticCurveTo(cx - s * 0.26, cy - s * 0.26, cx - s * 0.18, cy - s * 0.36);
+      ctx.stroke();
+    } else if (stakeKey === 'breakfast') {
+      // Plate + sunny-side egg
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.02, s * 0.36, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx - s * 0.04, cy + s * 0.02, s * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.24, cy - s * 0.34);
+      ctx.lineTo(cx + s * 0.24, cy - s * 0.34);
+      ctx.stroke();
+    } else if (stakeKey === 'dishes') {
+      // Plate + soap bubbles
+      ctx.beginPath();
+      ctx.arc(cx - s * 0.06, cy + s * 0.08, s * 0.3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx - s * 0.06, cy + s * 0.08, s * 0.15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + s * 0.26, cy - s * 0.22, s * 0.12, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + s * 0.34, cy + s * 0.02, s * 0.07, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + s * 0.06, cy - s * 0.32, s * 0.06, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      // Drinks: takeaway cup + lid + straw
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.28, cy - s * 0.16);
+      ctx.lineTo(cx - s * 0.2, cy + s * 0.36);
+      ctx.lineTo(cx + s * 0.2, cy + s * 0.36);
+      ctx.lineTo(cx + s * 0.28, cy - s * 0.16);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.34, cy - s * 0.16);
+      ctx.lineTo(cx + s * 0.34, cy - s * 0.16);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.05, cy - s * 0.16);
+      ctx.lineTo(cx + s * 0.16, cy - s * 0.42);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -55,13 +105,17 @@
     ctx.restore();
   }
 
+  const SITE_URL = 'peterkuo.github.io/split-clash';
+
   const TEXT = {
     'zh-TW': {
       badge: '對戰戰報',
-      winner: p => (p === 'p1' ? '下方玩家獲勝' : '上方玩家獲勝'),
-      p1: '下方',
-      p2: '上方',
-      loserPays: (loser, stakeLabel) => stakeLabel + '由「' + loser + '玩家」請客',
+      winnerNamed: name => name + ' 獲勝',
+      p1: '下方玩家',
+      p2: '上方玩家',
+      p1Short: '下方',
+      p2Short: '上方',
+      loserPays: (loser, stakeLabel) => stakeLabel + '由「' + loser + '」請客',
       stakes: {
         drinks: '飲料',
         snack: '宵夜',
@@ -80,13 +134,15 @@
       highlights: '本局焦點',
       fastest: (p, ms) => '最快反應：' + p + ' ' + ms + ' ms',
       sharpest: (p, ms) => '最準盲抓：' + p + ' 誤差 ' + (ms / 1000).toFixed(2) + ' s',
-      footer: 'Split Clash · v001 · Beta · by TaiOne'
+      footer: 'Split Clash · Beta · by TaiOne'
     },
     en: {
       badge: 'DUEL RECEIPT',
-      winner: p => (p === 'p1' ? 'BOTTOM WINS' : 'TOP WINS'),
+      winnerNamed: name => name + ' WINS',
       p1: 'BOTTOM',
       p2: 'TOP',
+      p1Short: 'BOTTOM',
+      p2Short: 'TOP',
       loserPays: (loser, stakeLabel) => stakeLabel + ' on ' + loser,
       stakes: {
         drinks: 'Drinks',
@@ -106,11 +162,11 @@
       highlights: 'HIGHLIGHTS',
       fastest: (p, ms) => 'Fastest: ' + p + ' · ' + ms + ' ms',
       sharpest: (p, ms) => 'Blind 3.00s: ' + p + ' · ±' + (ms / 1000).toFixed(2) + ' s',
-      footer: 'Split Clash · v001 · Beta · by TaiOne'
+      footer: 'Split Clash · Beta · by TaiOne'
     }
   };
 
-  function render(canvas, match, lang, releaseText) {
+  function render(canvas, match, lang, releaseText, customNames) {
     const W = 1080;
     const H = 1350;
     canvas.width = W;
@@ -176,11 +232,14 @@
     const winner = match.winner || (match.scores.p1 >= match.scores.p2 ? 'p1' : 'p2');
     const loser = winner === 'p1' ? 'p2' : 'p1';
     const winCol = winner === 'p1' ? P1 : P2;
+    const names = customNames || {};
+    const nameOf = p => (names[p] && String(names[p]).trim()) || t[p];
+    const shortNameOf = p => (names[p] && String(names[p]).trim()) || t[p + 'Short'];
 
     ctx.textAlign = 'center';
     ctx.fillStyle = winCol;
     ctx.font = '800 54px ' + fontFamily;
-    ctx.fillText(t.winner(winner), W / 2, 270);
+    ctx.fillText(t.winnerNamed(nameOf(winner)), W / 2, 270);
 
     // Big tabular scoreboard.
     const scoreY = 408;
@@ -193,8 +252,8 @@
     ctx.stroke();
 
     ctx.fillStyle = P2;
-    ctx.font = '700 28px ' + fontFamily;
-    ctx.fillText(t.p2, 245, 366);
+    ctx.font = '700 26px ' + fontFamily;
+    ctx.fillText(shortNameOf('p2'), 245, 366, 200);
     ctx.fillStyle = INK;
     ctx.font = '800 80px ' + fontFamily;
     ctx.fillText(String(match.scores.p2), 245, 434);
@@ -213,8 +272,8 @@
     ctx.stroke();
 
     ctx.fillStyle = P1;
-    ctx.font = '700 28px ' + fontFamily;
-    ctx.fillText(t.p1, W - 245, 366);
+    ctx.font = '700 26px ' + fontFamily;
+    ctx.fillText(shortNameOf('p1'), W - 245, 366, 200);
     ctx.fillStyle = INK;
     ctx.font = '800 80px ' + fontFamily;
     ctx.fillText(String(match.scores.p1), W - 245, 434);
@@ -225,16 +284,16 @@
     ctx.fillStyle = loser === 'p2' ? P2 : P1;
     ctx.fill();
 
-    drawCupIcon(ctx, padX + 76, 592, 64, '#fffef9');
+    drawStakeIcon(ctx, stakeKey, padX + 76, 592, 64, '#fffef9');
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fffef9';
-    ctx.font = '800 44px ' + fontFamily;
-    ctx.fillText(t.loserPays(t[loser], t.stakes[stakeKey]), padX + 136, 594);
+    ctx.font = '800 42px ' + fontFamily;
+    ctx.fillText(t.loserPays(nameOf(loser), t.stakes[stakeKey]), padX + 136, 594, W - padX * 2 - 160);
 
     // Round-by-round breakdown box.
-    const listTop = 702;
+    const listTop = 696;
     const rows = match.history.slice(-7);
-    const rowH = Math.min(64, Math.floor(420 / Math.max(rows.length, 1)));
+    const rowH = Math.min(62, Math.floor(400 / Math.max(rows.length, 1)));
     ctx.textAlign = 'left';
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 2;
@@ -258,8 +317,8 @@
 
       ctx.fillStyle = r.winner === 'p1' ? P1 : r.winner === 'p2' ? P2 : MUTED;
       ctx.font = '800 25px ' + fontFamily;
-      const winText = r.winner ? t[r.winner] : t.draw;
-      ctx.fillText(winText, padX + 430, y + rowH / 2);
+      const winText = r.winner ? shortNameOf(r.winner) : t.draw;
+      ctx.fillText(winText, padX + 430, y + rowH / 2, 180);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = MUTED;
@@ -271,11 +330,11 @@
     // Highlights strip.
     const hl = root.SplitClashGame.computeHighlights(match.history);
     const hlParts = [];
-    if (hl.fastest) hlParts.push(t.fastest(t[hl.fastest.player], hl.fastest.ms));
-    if (hl.sharpestBlind) hlParts.push(t.sharpest(t[hl.sharpestBlind.player], hl.sharpestBlind.ms));
+    if (hl.fastest) hlParts.push(t.fastest(shortNameOf(hl.fastest.player), hl.fastest.ms));
+    if (hl.sharpestBlind) hlParts.push(t.sharpest(shortNameOf(hl.sharpestBlind.player), hl.sharpestBlind.ms));
 
-    const hlY = 1148;
-    roundRect(ctx, padX, hlY - 38, W - padX * 2, 76, 18);
+    const hlY = 1134;
+    roundRect(ctx, padX, hlY - 36, W - padX * 2, 72, 18);
     ctx.fillStyle = PAPER;
     ctx.fill();
     ctx.strokeStyle = LINE;
@@ -284,18 +343,22 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = INK;
-    ctx.font = '700 25px ' + fontFamily;
-    ctx.fillText(hlParts.length ? hlParts.join('   ·   ') : (t.badge + ' · BO5'), W / 2, hlY + 1);
+    ctx.font = '700 24px ' + fontFamily;
+    ctx.fillText(hlParts.length ? hlParts.join('   ·   ') : (t.badge + ' · BO5'), W / 2, hlY + 1, W - padX * 2 - 28);
 
-    // Date & subtle footer.
+    // Date, site URL & subtle footer.
     const today = new Date();
     const dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    ctx.fillStyle = INK;
+    ctx.font = '700 25px ' + fontFamily;
+    ctx.fillText(SITE_URL, W / 2, 1212);
+
     ctx.fillStyle = MUTED;
-    ctx.font = '600 24px ' + fontFamily;
+    ctx.font = '600 22px ' + fontFamily;
     const footerLabel = releaseText
       ? 'Split Clash · ' + releaseText + ' · by TaiOne · ' + dateStr
       : t.footer + ' · ' + dateStr;
-    ctx.fillText(footerLabel, W / 2, 1244);
+    ctx.fillText(footerLabel, W / 2, 1252);
 
     return canvas;
   }

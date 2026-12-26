@@ -34,15 +34,18 @@ const UI = {
   'zh-TW': {
     top: '上方',
     bottom: '下方',
+    topPlayer: '上方玩家',
+    bottomPlayer: '下方玩家',
+    namePlaceholderTop: '上方暱稱（選填）',
+    namePlaceholderBottom: '下方暱稱（選填）',
     idleTitle: '平放手機，面對面搶按',
-    idleSub: '五戰三勝 · 支援多指同時搶按',
+    idleSub: '五戰三勝 · 輸的請飲料／宵夜',
     startMix: '開始 BO5 對戰',
-    startSingle: '開始單項對決',
+    startSingle: modeName => '開始：' + modeName,
     tap: '搶按',
     tapBlind: '停在 3.00 秒',
     locked: '已鎖定',
-    waitRed: '紅燈忍住',
-    decoyWarn: '假警報！別按',
+    waitRed: '等綠燈…',
     goNow: '綠燈快按！',
     followRule: '白底：照方向',
     reverseRule: '紅底：反方向',
@@ -52,14 +55,18 @@ const UI = {
     mathCue: '對還是錯？',
     winRound: '+1 分',
     loseRound: '失誤！對手 +1',
+    blindLose: '差距較大 · 對手 +1',
     earlyFoul: '搶跑犯規',
     decoyFoul: '中計啦！',
     wrongFoul: '按錯邊了',
     drawRound: '平手重來',
     timeout: '超時未按',
     closer: '誤差更小',
-    winner: p => (p === 'p1' ? '下方玩家獲勝' : '上方玩家獲勝'),
-    loserPays: (loser, stakeLabel) => stakeLabel + '由「' + loser + '玩家」請客',
+    youShort: '你',
+    oppShort: '對手',
+    abortConfirmToast: '再按一次 × 退出本場對戰',
+    winnerNamed: name => name + ' 獲勝',
+    loserPays: (loser, stakeLabel) => stakeLabel + '由「' + loser + '」請客',
     stakes: { drinks: '請飲料', snack: '請宵夜', breakfast: '請早餐', dishes: '去洗碗' },
     stakeShort: { drinks: '飲料', snack: '宵夜', breakfast: '早餐', dishes: '洗碗' },
     modes: {
@@ -69,6 +76,13 @@ const UI = {
       arrow: '反向指令',
       blind: '盲抓 3.00 秒',
       math: '閃電心算'
+    },
+    modeShort: {
+      fakeout: '假警報',
+      count: '色塊',
+      arrow: '反向',
+      blind: '3.00s',
+      math: '心算'
     },
     modeHints: {
       fakeout: '綠燈搶按，黃燈／炸彈忍住',
@@ -85,7 +99,7 @@ const UI = {
     fallbackShareToast: '此瀏覽器不支援直接分享，已改為下載 PNG',
     soundOn: '開啟音效',
     soundOff: '靜音',
-    helpSummary: '把手機平放桌面，螢幕上下對半旋轉 180°，兩人五戰三勝零等待開打。桌機支援鍵盤：上方 A / S，下方 K / L（單鍵局支援 Space）。',
+    helpSummary: '把手機平放桌面，螢幕上下對半旋轉 180°，兩人五戰三勝零等待開打。桌機支援鍵盤：上方 A（左）/ S（右），下方 K（左）/ L（右）（單鍵局支援 Space）。',
     helpRules: [
       '假警報忍住別按：紅燈等待、黃燈或炸彈誘餌都是陷阱，只有綠燈才能按。',
       '哪邊色塊多：藍圓與橘方瞬間閃出，先按對數量較多的一邊得分。',
@@ -97,15 +111,18 @@ const UI = {
   en: {
     top: 'TOP',
     bottom: 'BOTTOM',
+    topPlayer: 'TOP',
+    bottomPlayer: 'BOTTOM',
+    namePlaceholderTop: 'TOP name (optional)',
+    namePlaceholderBottom: 'BOTTOM name (optional)',
     idleTitle: 'Place phone flat & duel',
-    idleSub: 'First to 3 wins. Multi-touch ready.',
+    idleSub: 'First to 3 · Loser buys drinks or snacks',
     startMix: 'START BO5',
-    startSingle: 'START MODE',
+    startSingle: modeName => 'START: ' + modeName,
     tap: 'TAP',
     tapBlind: 'STOP AT 3.00s',
     locked: 'LOCKED',
-    waitRed: 'Hold on red',
-    decoyWarn: 'Bait! Do not tap',
+    waitRed: 'Wait for green…',
     goNow: 'GO! TAP NOW',
     followRule: 'White: Follow',
     reverseRule: 'Red: Reverse',
@@ -115,13 +132,17 @@ const UI = {
     mathCue: 'True or false?',
     winRound: '+1 PT',
     loseRound: 'Foul · Opp +1',
+    blindLose: 'Further · Opp +1',
     earlyFoul: 'Too early',
     decoyFoul: 'Baited!',
     wrongFoul: 'Wrong pick',
     drawRound: 'Draw',
     timeout: 'Time out',
     closer: 'Closer guess',
-    winner: p => (p === 'p1' ? 'BOTTOM WINS' : 'TOP WINS'),
+    youShort: 'You',
+    oppShort: 'Opp',
+    abortConfirmToast: 'Tap × again to exit match',
+    winnerNamed: name => name + ' WINS',
     loserPays: (loser, stakeLabel) => stakeLabel + ' on ' + loser,
     stakes: { drinks: 'Drinks', snack: 'Snack', breakfast: 'Breakfast', dishes: 'Dishes' },
     stakeShort: { drinks: 'Drinks', snack: 'Snack', breakfast: 'Breakfast', dishes: 'Dishes' },
@@ -132,6 +153,13 @@ const UI = {
       arrow: 'Reverse Arrow',
       blind: 'Blind 3.00s',
       math: 'Flash Math'
+    },
+    modeShort: {
+      fakeout: 'Bait',
+      count: 'Count',
+      arrow: 'Arrow',
+      blind: '3.00s',
+      math: 'Math'
     },
     modeHints: {
       fakeout: 'Tap on green only; ignore bait',
@@ -148,7 +176,7 @@ const UI = {
     fallbackShareToast: 'Direct share unavailable — downloaded PNG instead',
     soundOn: 'Sound on',
     soundOff: 'Muted',
-    helpSummary: 'Lay one phone flat between two players (top half rotated 180°). First to 3 points wins. Desktop keys: Top A / S, Bottom K / L (or Space on single-button rounds).',
+    helpSummary: 'Lay one phone flat between two players (top half rotated 180°). First to 3 points wins. Desktop keys: Top A (left) / S (right), Bottom K (left) / L (right), or Space on single-button rounds.',
     helpRules: [
       'Fakeout React: Hold through red and amber/bomb baits. Only tap on bright green.',
       'Color Count: Blue circles vs orange squares flash in the middle. Tap the majority first.',
@@ -168,7 +196,7 @@ function ui() {
 }
 
 const ICONS = {
-  fakeout: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>',
+  fakeout: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="5"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>',
   count: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="10.5" r="4"/><rect x="13" y="10" width="7" height="7" rx="1.5"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10l-3-3"/><path d="M17 15H7l3 3"/></svg>',
   blind: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><circle cx="12" cy="13" r="7"/><path d="M12 10v3"/></svg>',
@@ -185,20 +213,48 @@ const ICONS = {
   cross: '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
 };
 
+const SHARE_URL = 'https://peterkuo.github.io/split-clash/';
+
 let selectedMode = 'mix';
 let match = Game.createMatch({ modeFilter: selectedMode, stake: savedStake });
+let customNames = { p1: '', p2: '' };
 let rafId = 0;
 let roundTimer = 0;
 let toastTimer = 0;
+let abortTimer = 0;
+let abortArmed = false;
 let lastBlindTickText = '';
 let lastRenderedRoundKey = '';
+
+function resetAbortConfirm() {
+  abortArmed = false;
+  clearTimeout(abortTimer);
+  abortTimer = 0;
+  const btn = el('btn-abort');
+  if (btn) btn.classList.remove('is-confirm');
+}
 
 function showToast(text) {
   const node = el('toast');
   node.textContent = text;
   node.hidden = false;
+  if (typeof node.showPopover === 'function') {
+    try { node.showPopover(); } catch {}
+  }
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { node.hidden = true; }, 1900);
+  toastTimer = setTimeout(() => {
+    if (typeof node.hidePopover === 'function') {
+      try { node.hidePopover(); } catch {}
+    }
+    node.hidden = true;
+  }, 2100);
+}
+
+function updateStartLabel() {
+  const u = ui();
+  el('start-label').textContent = selectedMode === 'mix'
+    ? u.startMix
+    : u.startSingle(u.modes[selectedMode]);
 }
 
 function updateMuteUI() {
@@ -237,7 +293,9 @@ function translate() {
 
   el('label-p2').textContent = u.top;
   el('label-p1').textContent = u.bottom;
-  el('start-label').textContent = selectedMode === 'mix' ? u.startMix : u.startSingle;
+  updateStartLabel();
+  el('name-p2').placeholder = u.namePlaceholderTop;
+  el('name-p1').placeholder = u.namePlaceholderBottom;
   el('download-poster-label').textContent = u.savePng;
   el('share-poster-label').textContent = u.share;
   el('rematch-label').textContent = u.rematch;
@@ -252,10 +310,15 @@ function translate() {
     el(btnId).textContent = u.stakes[stake];
   }
   el('mode-mix').textContent = 'BO5';
-  for (const m of Game.MODES) {
-    el(MODE_BUTTONS[m]).setAttribute('aria-label', u.modes[m]);
-  }
+  el('mode-mix').title = u.modes.mix;
   el('mode-mix').setAttribute('aria-label', u.modes.mix);
+  for (const m of Game.MODES) {
+    const btn = el(MODE_BUTTONS[m]);
+    btn.setAttribute('aria-label', u.modes[m]);
+    btn.title = u.modes[m];
+    const lbl = el('mode-label-' + m);
+    if (lbl) lbl.textContent = u.modeShort[m];
+  }
 
   updateMuteUI();
   renderAll();
@@ -377,7 +440,7 @@ function renderPlayerCue(player, u) {
     if (r.mode === 'fakeout') {
       tapBtn.hidden = false;
       tapLabel.textContent = u.tap;
-      const cueText = r.cue === 'go' ? u.goNow : r.cue === 'wait' ? u.waitRed : u.decoyWarn;
+      const cueText = r.cue === 'go' ? u.goNow : u.waitRed;
       gameBox.innerHTML = '<div class="cue-mini-label">' + cueText + '</div>';
     } else if (r.mode === 'count') {
       choices.hidden = false;
@@ -422,18 +485,28 @@ function renderPlayerCue(player, u) {
 
     if (r.winner === player) {
       fbBox.classList.add('is-win');
-      mainText = u.winRound;
+      mainText = r.mode === 'blind' && r.reason === 'closer'
+        ? (u.winRound + ' · ' + u.closer)
+        : u.winRound;
     } else if (r.winner) {
       fbBox.classList.add('is-foul');
-      mainText = r.actor === player
-        ? (r.reason === 'early' ? u.earlyFoul : r.reason === 'decoy' ? u.decoyFoul : u.wrongFoul)
-        : u.loseRound;
+      if (r.mode === 'blind') {
+        const myT = r.times ? r.times[player] : null;
+        mainText = myT === null ? u.timeout : u.blindLose;
+      } else {
+        mainText = r.actor === player
+          ? (r.reason === 'early' ? u.earlyFoul : r.reason === 'decoy' ? u.decoyFoul : u.wrongFoul)
+          : u.loseRound;
+      }
     }
 
     if (r.mode === 'blind' && r.times) {
-      const myT = r.times[player];
-      const myE = r.errors[player];
-      detail = myT === null ? u.timeout : ((myT / 1000).toFixed(2) + 's · ±' + (myE / 1000).toFixed(2) + 's');
+      const opp = Game.other(player);
+      const fmtSide = (label, tVal, eVal) => tVal === null
+        ? (label + ' --')
+        : (label + ' ' + (tVal / 1000).toFixed(2) + 's (±' + (eVal / 1000).toFixed(2) + ')');
+      detail = fmtSide(u.youShort, r.times[player], r.errors[player]) + ' · ' +
+        fmtSide(u.oppShort, r.times[opp], r.errors[opp]);
     } else if (r.mode === 'fakeout' && r.winner === player && r.reactionMs !== null) {
       detail = r.reactionMs + ' ms';
     } else if (r.mode === 'count') {
@@ -597,6 +670,7 @@ function afterRoundResolved() {
 }
 
 function beginNextRound() {
+  resetAbortConfirm();
   clearPlayerFlash('p1');
   clearPlayerFlash('p2');
   lastRenderedRoundKey = '';
@@ -609,6 +683,7 @@ function beginNextRound() {
 
 function startNewMatch(mode) {
   AudioFX.unlock();
+  resetAbortConfirm();
   stopLoops();
   el('result-panel').hidden = true;
   if (mode) selectedMode = mode;
@@ -617,6 +692,7 @@ function startNewMatch(mode) {
 }
 
 function returnToIdle() {
+  resetAbortConfirm();
   stopLoops();
   clearPlayerFlash('p1');
   clearPlayerFlash('p2');
@@ -642,20 +718,25 @@ function handlePlayerAction(player, actionChoice) {
   afterRoundResolved();
 }
 
+function displayPlayerName(player, u) {
+  const custom = customNames[player] && customNames[player].trim();
+  if (custom) return custom;
+  return player === 'p1' ? u.bottomPlayer : u.topPlayer;
+}
+
 function renderResultPoster() {
   const u = ui();
   const winner = match.winner || (match.scores.p1 >= match.scores.p2 ? 'p1' : 'p2');
   const loser = winner === 'p1' ? 'p2' : 'p1';
   const stake = match.stake;
 
-  const playerLabel = p => (p === 'p1' ? u.bottom : u.top);
-  el('result-title').textContent = u.winner(winner);
-  el('result-subtitle').textContent = u.loserPays(playerLabel(loser), u.stakeShort[stake]);
+  el('result-title').textContent = u.winnerNamed(displayPlayerName(winner, u));
+  el('result-subtitle').textContent = u.loserPays(displayPlayerName(loser, u), u.stakeShort[stake]);
 
   for (const [s, btnId] of Object.entries(STAKE_BUTTONS)) {
     el(btnId).classList.toggle('is-active', s === stake);
   }
-  Poster.render(el('poster-canvas'), match, currentLang(), RELEASE + ' · Beta');
+  Poster.render(el('poster-canvas'), match, currentLang(), RELEASE + ' · Beta', customNames);
 }
 
 function openResultPanel() {
@@ -684,8 +765,9 @@ async function sharePoster() {
   if (!blob) return;
   const winner = match.winner || 'p1';
   const loser = winner === 'p1' ? 'p2' : 'p1';
-  const loserLabel = loser === 'p1' ? u.bottom : u.top;
-  const text = 'Split Clash (' + match.scores.p2 + ':' + match.scores.p1 + ') — ' + u.loserPays(loserLabel, u.stakeShort[match.stake]);
+  const loserLabel = displayPlayerName(loser, u);
+  const text = 'Split Clash (' + match.scores.p2 + ':' + match.scores.p1 + ') — ' +
+    u.loserPays(loserLabel, u.stakeShort[match.stake]) + '\n' + SHARE_URL;
 
   if (navigator.share) {
     try {
@@ -695,7 +777,7 @@ async function sharePoster() {
         showToast(u.sharedToast);
         return;
       }
-      await navigator.share({ title: 'Split Clash', text });
+      await navigator.share({ title: 'Split Clash', text, url: SHARE_URL });
       showToast(u.sharedToast);
       return;
     } catch (err) {
@@ -734,9 +816,19 @@ for (const [m, btnId] of Object.entries(MODE_BUTTONS)) {
     AudioFX.tap();
     selectedMode = m;
     for (const [k, id] of Object.entries(MODE_BUTTONS)) {
-      el(id).classList.toggle('is-active', k === m);
+      const active = k === m;
+      el(id).classList.toggle('is-active', active);
+      el(id).setAttribute('aria-pressed', String(active));
     }
-    el('start-label').textContent = selectedMode === 'mix' ? ui().startMix : ui().startSingle;
+    updateStartLabel();
+  });
+}
+
+// Optional custom player names on result screen
+for (const [player, inputId] of [['p2', 'name-p2'], ['p1', 'name-p1']]) {
+  el(inputId).addEventListener('input', e => {
+    customNames[player] = e.target.value;
+    if (!el('result-panel').hidden) renderResultPoster();
   });
 }
 
@@ -757,6 +849,14 @@ el('btn-start').addEventListener('click', () => startNewMatch(selectedMode));
 el('btn-abort').addEventListener('click', () => {
   AudioFX.unlock();
   AudioFX.tap();
+  if (!abortArmed) {
+    abortArmed = true;
+    el('btn-abort').classList.add('is-confirm');
+    showToast(ui().abortConfirmToast);
+    clearTimeout(abortTimer);
+    abortTimer = setTimeout(resetAbortConfirm, 2500);
+    return;
+  }
   returnToIdle();
 });
 el('btn-rematch').addEventListener('click', () => startNewMatch(selectedMode));
@@ -800,13 +900,14 @@ document.addEventListener('keydown', e => {
   }
   if (match.phase !== 'playing' || !match.round) return;
 
+  // Note: #pad-p2 is rotated 180deg, so p2-right is visually on the LEFT on desktop.
   const isSingle = match.round.mode === 'fakeout' || match.round.mode === 'blind';
   if (key === 'a') {
     e.preventDefault();
-    handlePlayerAction('p2', isSingle ? 'tap' : el('p2-left').dataset.choice);
+    handlePlayerAction('p2', isSingle ? 'tap' : el('p2-right').dataset.choice);
   } else if (key === 's') {
     e.preventDefault();
-    handlePlayerAction('p2', isSingle ? 'tap' : el('p2-right').dataset.choice);
+    handlePlayerAction('p2', isSingle ? 'tap' : el('p2-left').dataset.choice);
   } else if (key === 'k') {
     e.preventDefault();
     handlePlayerAction('p1', isSingle ? 'tap' : el('p1-left').dataset.choice);

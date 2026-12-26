@@ -94,21 +94,26 @@
       <div id="center-bar" class="center-bar">
         <div id="idle-controls" class="idle-controls">
           <div class="mode-strip" role="radiogroup" aria-label="Game mode">
-            <button id="mode-mix" class="mode-pill is-active" type="button" data-mode-btn="mix">BO5</button>
-            <button id="mode-fakeout" class="mode-pill" type="button" data-mode-btn="fakeout" aria-label="Fakeout">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            <button id="mode-mix" class="mode-pill is-active" type="button" data-mode-btn="mix" aria-pressed="true">BO5</button>
+            <button id="mode-fakeout" class="mode-pill" type="button" data-mode-btn="fakeout" aria-label="Fakeout" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="5"/><circle cx="12" cy="7" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></svg>
+              <span id="mode-label-fakeout" class="mode-pill-label">Bait</span>
             </button>
-            <button id="mode-count" class="mode-pill" type="button" data-mode-btn="count" aria-label="Color Count">
+            <button id="mode-count" class="mode-pill" type="button" data-mode-btn="count" aria-label="Color Count" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="10" r="4"/><rect x="13" y="10" width="7" height="7" rx="1.5"/></svg>
+              <span id="mode-label-count" class="mode-pill-label">Count</span>
             </button>
-            <button id="mode-arrow" class="mode-pill" type="button" data-mode-btn="arrow" aria-label="Reverse Arrow">
+            <button id="mode-arrow" class="mode-pill" type="button" data-mode-btn="arrow" aria-label="Reverse Arrow" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10l-3-3"/><path d="M17 14H7l3 3"/></svg>
+              <span id="mode-label-arrow" class="mode-pill-label">Arrow</span>
             </button>
-            <button id="mode-blind" class="mode-pill" type="button" data-mode-btn="blind" aria-label="Blind 3.00s">
+            <button id="mode-blind" class="mode-pill" type="button" data-mode-btn="blind" aria-label="Blind 3.00s" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><circle cx="12" cy="13" r="7"/><path d="M12 10v3"/></svg>
+              <span id="mode-label-blind" class="mode-pill-label">3.00s</span>
             </button>
-            <button id="mode-math" class="mode-pill" type="button" data-mode-btn="math" aria-label="Flash Math">
+            <button id="mode-math" class="mode-pill" type="button" data-mode-btn="math" aria-label="Flash Math" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h6M8 6v6M14 15h6M14 11h6"/></svg>
+              <span id="mode-label-math" class="mode-pill-label">Math</span>
             </button>
           </div>
           <button id="btn-start" class="start-btn" type="button">
@@ -186,6 +191,11 @@
           <button id="stake-dishes" class="stake-pill" type="button" data-stake-btn="dishes">Dishes</button>
         </div>
 
+        <div class="name-row">
+          <input id="name-p2" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="TOP (optional)" aria-label="Top player name">
+          <input id="name-p1" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="BOTTOM (optional)" aria-label="Bottom player name">
+        </div>
+
         <div class="poster-wrap">
           <canvas id="poster-canvas" width="1080" height="1350"></canvas>
         </div>
@@ -207,7 +217,7 @@
       </div>
     </section>
 
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="toast" class="toast" popover="manual" role="status" aria-live="polite" hidden></div>
   </div>
 
   <dialog aria-labelledby="guide">
